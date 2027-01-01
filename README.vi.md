@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/readme_banner.png" alt="SafeGuard AI — Monochrome Architectural Hero Banner" width="100%" />
+<img src="./assets/hero_banner.png" alt="SafeGuard AI — Monochrome Architectural Hero Banner" width="100%" />
 
 <br />
 <br />
