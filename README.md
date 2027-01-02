@@ -296,9 +296,7 @@ For ESP32 wiring, 3D printing slicer profiles, firmware flashing, and Zalo Bot o
 | Field | Details |
 | :--- | :--- |
 | **Project Title** | Multi-Stage Computer Vision & IoT-Integrated Real-Time Fall Detection and Safety Monitoring System (**Kevinel**) |
-| **Course** | Advanced Major Project (*Đồ án Chuyên ngành Nâng cao*) |
 | **Author** | Van Thanh Vo ([@juakev1n](https://github.com/juakev1n)) |
-| **Student ID** | `42200264` |
 | **University** | Ton Duc Thang University |
 | **Advisor** | Huynh Thanh Thien, Ph.D. |
 | **Repository** | [github.com/juakev1n/Multi-Stage-Computer-Vision-and-IoT-Integrated-Real-Time-Fall-Detection-and-Safety-Monitoring-System](https://github.com/juakev1n/Multi-Stage-Computer-Vision-and-IoT-Integrated-Real-Time-Fall-Detection-and-Safety-Monitoring-System) |

@@ -296,9 +296,7 @@ Chi tiết sơ đồ đấu nối chân ESP32, thông số cắt lớp in 3D, c�
 | Hạng mục | Nội dung |
 | :--- | :--- |
 | **Tên đề tài** | Hệ thống Phát hiện Té ngã & Giám sát An toàn Thời gian thực Tích hợp Thị giác Máy tính Đa tầng và IoT (**Kevinel**) |
-| **Học phần** | Đồ án Chuyên ngành Nâng cao (*Advanced Major Project*) |
 | **Sinh viên thực hiện** | Võ Văn Thành ([@juakev1n](https://github.com/juakev1n)) |
-| **MSSV** | `42200264` |
 | **Trường** | Ton Duc Thang University (Đại học Tôn Đức Thắng) |
 | **Giảng viên hướng dẫn** | Huynh Thanh Thien, Ph.D. |
 | **Kho lưu trữ** | [github.com/juakev1n/Multi-Stage-Computer-Vision-and-IoT-Integrated-Real-Time-Fall-Detection-and-Safety-Monitoring-System](https://github.com/juakev1n/Multi-Stage-Computer-Vision-and-IoT-Integrated-Real-Time-Fall-Detection-and-Safety-Monitoring-System) |
