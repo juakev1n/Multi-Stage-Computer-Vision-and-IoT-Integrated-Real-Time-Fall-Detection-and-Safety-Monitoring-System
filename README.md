@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero_banner.png" alt="SafeGuard AI — Monochrome Architectural Hero Banner" width="100%" />
+<img src="./assets/kevinel_hero_banner.png" alt="Kevinel — Monochrome Architectural Hero Banner" width="100%" />
 
 <br />
 <br />
@@ -47,7 +47,7 @@
 
 Falls are one of the leading causes of severe injury among elderly individuals and patients living alone — especially when the person loses consciousness or cannot call for help during the critical response window. Existing monitoring solutions still face three major bottlenecks:
 
-| Challenge | Why Current Approaches Fall Short | How SafeGuard AI Addresses It |
+| Challenge | Why Current Approaches Fall Short | How Kevinel Addresses It |
 | :--- | :--- | :--- |
 | **Wearable Non-Compliance** | Smartwatches and accelerometer pendants are frequently forgotten, uncharged, or removed indoors. | **Contactless ambient sensing** combining room vision, 24 GHz mmWave presence radar, and bedside voice interaction. |
 | **False-Alarm Fatigue** | Single-stage RGB cameras using static thresholds frequently misfire on fast sitting, bending, exercise, lying on beds/sofas, camera tilt changes, or occlusion. | **3-tier filtering pipeline** (normalized biomechanics → temporal `Bi-LSTM + Attention` → fail-safe async VLM verification) plus polygonal **Safe Zones**. |
@@ -57,7 +57,7 @@ Falls are one of the leading causes of severe injury among elderly individuals a
 
 1. **Multi-Stage Fall Detection (3 Tiers):** Distance-invariant biomechanical features & 4-stage state machine → lightweight temporal `FallBiLSTM + Attention` → asynchronous, fail-safe Vision-Language Model (VLM) context verification.
 2. **Offline 3D Digital Twin & Camera Calibration:** Interactive room simulation in Three.js with geometry-aware biomechanical threshold recommendations, Auto-Follow Digital PTZ, and optional 0-Lux LiDAR Night Mode.
-3. **Wireless Companion Hardware (`SafeGuard Desktop Pod`):** Custom 3D-printed 15° angled bedside station powered by `ESP32`, featuring a `0.96"` OLED, 3 status LEDs, backup buzzer, 3W I2S Vietnamese voice speaker, 24 GHz presence/breathing radar, and large tactile `I'M OK` / `SOS` keys.
+3. **Wireless Companion Hardware (`Kevinel Desktop Pod`):** Custom 3D-printed 15° angled bedside station powered by `ESP32`, featuring a `0.96"` OLED, 3 status LEDs, backup buzzer, 3W I2S Vietnamese voice speaker, 24 GHz presence/breathing radar, and large tactile `I'M OK` / `SOS` keys.
 4. **Two-Way Caregiver Rescue & Evidence:** Rolling ring-buffer records ~6.5s forensic clips (3.5s pre-fall + 3.0s post-fall) into SQLite; caregivers can acknowledge, cancel, request snapshots, or speak directly into the room via Zalo/Telegram.
 
 ---
@@ -69,7 +69,7 @@ flowchart TB
     subgraph INPUT["Sensing & Edge Inputs"]
         CAM["RGB Camera / ESP32-CAM / RTSP / MP4"]
         LIDAR["iPhone 15 Pro LiDAR<br/>(Record3D USB, Optional)"]
-        POD_IN["SafeGuard Desktop Pod<br/>(ESP32 + 24GHz Radar + I'M OK / SOS)"]
+        POD_IN["Kevinel Desktop Pod<br/>(ESP32 + 24GHz Radar + I'M OK / SOS)"]
     end
 
     subgraph EDGE["Edge AI Server (FastAPI + Python — Local Processing)"]
@@ -135,7 +135,7 @@ flowchart TB
 - **Auto-Follow Digital PTZ:** Smoothly crops and tracks the monitored person (*Center Stage* digital zoom) to maintain visibility in wide rooms.
 - **Optional iPhone 15 Pro LiDAR & 0-Lux Night Vision:** Streams real-time depth point clouds over WebSocket (`/ws/pointcloud`) via Record3D USB, with hysteresis-controlled **Auto / Manual Night Mode** rendering clean pure-LiDAR silhouettes and geometric person detection in complete darkness (0 lux).
 
-### 3. Wireless IoT Hardware — SafeGuard Desktop Pod
+### 3. Wireless IoT Hardware — Kevinel Desktop Pod
 
 - **Custom Ergonomic Enclosure:** 15° angled bedside housing modeled parametrically in CAD with watertight `.STL` / `.STEP` files ready for FDM 3D printing (zero-support base + two-color tactile keycaps).
 - **Hardware Architecture:** `ESP32 DevKit V1` (30-pin) + `OLED 0.96" I2C (SSD1306)` + 3 status LEDs (Green / Yellow / Red) + backup active buzzer + `MAX98357A` I2S amplifier & `3W 4Ω` speaker + `HLK-LD2410C` 24 GHz mmWave presence/breathing radar + oversized `Ø16mm` tactile buttons (**`I'M OK`** & **`SOS / Reset`**) + optional front/detached `ESP32-CAM` (OV2640).
@@ -162,17 +162,17 @@ flowchart TB
 
 ## Hardware Showcase
 
-Below are studio and exploded assembly CAD renders of the custom **SafeGuard Desktop Pod** enclosure *(physical 3D printing, wiring, and field testing are currently in progress)*.
+Below are studio and exploded assembly CAD renders of the custom **Kevinel Desktop Pod** enclosure *(physical 3D printing, wiring, and field testing are currently in progress)*.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/enclosure_studio.png" alt="SafeGuard Desktop Pod Studio Render" width="100%" />
+      <img src="./assets/enclosure_studio.png" alt="Kevinel Desktop Pod Studio Render" width="100%" />
       <br />
       <sub><strong>Studio Exterior Render</strong> — 15° angled bedside profile, OLED window, 3 status LEDs, front camera bay, and tactile Ø16mm <code>I'M OK</code> / <code>SOS</code> keys.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/enclosure_exploded.png" alt="SafeGuard Desktop Pod Exploded CAD Assembly" width="100%" />
+      <img src="./assets/enclosure_exploded.png" alt="Kevinel Desktop Pod Exploded CAD Assembly" width="100%" />
       <br />
       <sub><strong>Internal Exploded Assembly</strong> — Watertight top/base shells, <code>ESP32 DevKit</code> mount, <code>MAX98357A</code> + 3W speaker cavity, and 24 GHz radar clearance.</sub>
     </td>
@@ -256,7 +256,7 @@ Below are studio and exploded assembly CAD renders of the custom **SafeGuard Des
 | :---: | :--- | :---: | :--- |
 | **0** | **Core Software & CAD Prototype** | 🟡 *Built Locally* | Dual Pose Engine, 4-stage FSM, `FallBiLSTM` pipeline, VLM verifier, 3D Digital Twin, Zalo/Telegram bot, ESP32 firmware, CAD/STL enclosure, 9 `pytest` modules *(pending public push)*. |
 | **1** | **Multi-Dataset `FallBiLSTM` Training** | 🚧 *In Progress* | Standardized training on **UR Fall**, **Le2i**, **CAUCAFall**, and custom recordings using strict **video-level splits** to prevent data leakage. |
-| **2** | **Hardware Assembly & Sensor Fusion** | 🚧 *In Progress* | 3D printing & assembling `SafeGuard Desktop Pod`; real-time Camera + 24 GHz Radar fusion inside the FSM and 3D viewport. |
+| **2** | **Hardware Assembly & Sensor Fusion** | 🚧 *In Progress* | 3D printing & assembling `Kevinel Desktop Pod`; real-time Camera + 24 GHz Radar fusion inside the FSM and 3D viewport. |
 | **3** | **Ablation Study & Benchmarking** | 📋 *Planned* | Quantitative comparison of *Tier 1* vs. *Tier 1+2* vs. *Tier 1+2+3* (Precision, Recall, F1, False Alarm Rate, latency, occlusion & low-light trials). |
 | **4** | **Public Release & Thesis Defense** | 📋 *Planned* | Incremental source code release, live demo videos, complete technical documentation, thesis report, and defense slides. |
 
@@ -295,7 +295,7 @@ For ESP32 wiring, 3D printing slicer profiles, firmware flashing, and Zalo Bot o
 
 | Field | Details |
 | :--- | :--- |
-| **Project Title** | Multi-Stage Computer Vision & IoT-Integrated Real-Time Fall Detection and Safety Monitoring System (**SafeGuard AI**) |
+| **Project Title** | Multi-Stage Computer Vision & IoT-Integrated Real-Time Fall Detection and Safety Monitoring System (**Kevinel**) |
 | **Course** | Advanced Major Project (*Đồ án Chuyên ngành Nâng cao*) |
 | **Author** | Van Thanh Vo ([@juakev1n](https://github.com/juakev1n)) |
 | **Student ID** | `42200264` |

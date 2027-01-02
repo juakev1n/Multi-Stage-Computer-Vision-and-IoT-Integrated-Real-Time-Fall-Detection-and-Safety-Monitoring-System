@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero_banner.png" alt="SafeGuard AI — Monochrome Architectural Hero Banner" width="100%" />
+<img src="./assets/kevinel_hero_banner.png" alt="Kevinel — Monochrome Architectural Hero Banner" width="100%" />
 
 <br />
 <br />
@@ -47,7 +47,7 @@
 
 Té ngã là một trong những nguyên nhân hàng đầu gây chấn thương nghiêm trọng ở **người cao tuổi hoặc bệnh nhân sống một mình**, đặc biệt khi nạn nhân bị ngất hoặc không thể tự gọi người trợ giúp trong "thời gian vàng". Các giải pháp hiện nay vẫn tồn tại **3 điểm nghẽn lớn**:
 
-| Điểm nghẽn | Hạn chế của giải pháp truyền thống | Hướng giải quyết của SafeGuard AI |
+| Điểm nghẽn | Hạn chế của giải pháp truyền thống | Hướng giải quyết của Kevinel |
 | :--- | :--- | :--- |
 | **Thiết bị đeo (Wearables)** | Người cao tuổi dễ quên đeo, quên sạc pin, cảm thấy vướng víu hoặc tháo ra khi sinh hoạt trong nhà. | **Giám sát không tiếp xúc** kết hợp thị giác máy tính, cảm biến Radar vi sóng 24 GHz và loa/nút bấm đặt tại bàn. |
 | **Báo động giả cao** | Camera AI 1 tầng dùng ngưỡng tĩnh dễ báo nhầm khi ngồi nhanh, cúi nhặt đồ, tập thể dục, nằm nghỉ trên giường/sofa, đổi góc camera hoặc bị che khuất. | **Lõi AI lọc báo giả 3 tầng** (sinh cơ học chuẩn hóa → `Bi-LSTM + Attention` chuỗi thời gian → VLM bất đồng bộ fail-safe) kèm **Vùng An Toàn (Safe Zone)**. |
@@ -57,7 +57,7 @@ Té ngã là một trong những nguyên nhân hàng đầu gây chấn thương
 
 1. **Lõi AI phát hiện té ngã 3 tầng:** Đặc trưng sinh cơ học bất biến khoảng cách & máy trạng thái 4 cấp → Học sâu chuỗi thời gian `FallBiLSTM + Attention` → Xác minh ngữ cảnh bất đồng bộ bằng VLM (fail-safe).
 2. **Không gian 3D Digital Twin & Hiệu chỉnh hình học Camera:** Mô phỏng căn phòng offline bằng Three.js, tự động đề xuất bộ ngưỡng sinh cơ học theo góc lắp đặt camera, Auto-Follow Digital PTZ và chế độ Ban Đêm LiDAR 0-Lux.
-3. **Trạm phần cứng đặt bàn không dây (`SafeGuard Desktop Pod`):** Vỏ in 3D nghiêng công thái học 15°, tích hợp `ESP32`, màn hình `OLED 0.96"`, 3 LED, còi Buzzer dự phòng, loa 3W I2S phát tiếng Việt, Radar hiện diện/nhịp thở 24 GHz và 2 nút cơ lớn **`TÔI ỔN` / `SOS`**.
+3. **Trạm phần cứng đặt bàn không dây (`Kevinel Desktop Pod`):** Vỏ in 3D nghiêng công thái học 15°, tích hợp `ESP32`, màn hình `OLED 0.96"`, 3 LED, còi Buzzer dự phòng, loa 3W I2S phát tiếng Việt, Radar hiện diện/nhịp thở 24 GHz và 2 nút cơ lớn **`TÔI ỔN` / `SOS`**.
 4. **Cứu hộ tương tác 2 chiều & Bằng chứng sự cố:** Bộ đệm vòng tự ghép clip ~6.5 giây (3.5s trước + 3.0s sau khi ngã) lưu SQLite; người thân có thể xác nhận, hủy báo giả, chụp ảnh nhanh hoặc **phát lời nhắn giọng nói trực tiếp qua loa 3W** từ Zalo/Telegram.
 
 ---
@@ -69,7 +69,7 @@ flowchart TB
     subgraph INPUT["Tầng Thu thập & Cảm biến"]
         CAM["Camera RGB / ESP32-CAM / RTSP / MP4"]
         LIDAR["iPhone 15 Pro LiDAR<br/>(Record3D USB, tùy chọn)"]
-        POD_IN["SafeGuard Desktop Pod<br/>(ESP32 + Radar 24GHz + TÔI ỔN / SOS)"]
+        POD_IN["Kevinel Desktop Pod<br/>(ESP32 + Radar 24GHz + TÔI ỔN / SOS)"]
     end
 
     subgraph EDGE["Edge AI Server (FastAPI + Python — Xử lý cục bộ)"]
@@ -162,17 +162,17 @@ flowchart TB
 
 ## Phần cứng Desktop Pod
 
-Dưới đây là ảnh render CAD tổng thể và bản vẽ tháo rời của vỏ hộp **`SafeGuard Desktop Pod`** *(quá trình in 3D, hàn lắp thực tế và thử nghiệm hợp nhất cảm biến đang được triển khai)*.
+Dưới đây là ảnh render CAD tổng thể và bản vẽ tháo rời của vỏ hộp **`Kevinel Desktop Pod`** *(quá trình in 3D, hàn lắp thực tế và thử nghiệm hợp nhất cảm biến đang được triển khai)*.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/enclosure_studio.png" alt="Ảnh render tổng thể SafeGuard Desktop Pod" width="100%" />
+      <img src="./assets/enclosure_studio.png" alt="Ảnh render tổng thể Kevinel Desktop Pod" width="100%" />
       <br />
       <sub><strong>Render ngoại quan Studio</strong> — Mặt nghiêng công thái học 15°, khe OLED, 3 đèn LED trạng thái, khung camera mặt trước và 2 phím bấm lớn <code>TÔI ỔN</code> / <code>SOS</code> Ø16mm.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/enclosure_exploded.png" alt="Ảnh render lắp ráp tháo rời SafeGuard Desktop Pod" width="100%" />
+      <img src="./assets/enclosure_exploded.png" alt="Ảnh render lắp ráp tháo rời Kevinel Desktop Pod" width="100%" />
       <br />
       <sub><strong>Bản vẽ lắp ráp tháo rời (Exploded View)</strong> — Vỏ trên/dưới kín nước, gá lắp <code>ESP32 DevKit</code>, khoang loa <code>MAX98357A</code> + 3W và khoảng hở cho Radar 24 GHz.</sub>
     </td>
@@ -256,7 +256,7 @@ Dưới đây là ảnh render CAD tổng thể và bản vẽ tháo rời của
 | :---: | :--- | :---: | :--- |
 | **0** | **Nguyên mẫu Phần mềm & CAD** | 🟡 *Đã chạy cục bộ* | Dual Pose Engine, FSM 4 cấp, pipeline `FallBiLSTM`, VLM verifier, 3D Digital Twin, Zalo/Telegram bot, firmware ESP32, file CAD/STL vỏ hộp, 9 bộ `pytest` *(chờ push công khai)*. |
 | **1** | **Huấn luyện `FallBiLSTM` đa bộ dữ liệu** | 🚧 *Đang thực hiện* | Huấn luyện bài bản trên **UR Fall**, **Le2i**, **CAUCAFall** và video tự quay thực tế (chia tập theo **video-level split** chống rò rỉ dữ liệu). |
-| **2** | **Lắp ráp Phần cứng & Sensor Fusion** | 🚧 *Đang thực hiện* | In 3D và lắp ráp hoàn chỉnh `SafeGuard Desktop Pod`; tích hợp hợp nhất dữ liệu Camera + Radar 24 GHz vào máy trạng thái và khung 3D. |
+| **2** | **Lắp ráp Phần cứng & Sensor Fusion** | 🚧 *Đang thực hiện* | In 3D và lắp ráp hoàn chỉnh `Kevinel Desktop Pod`; tích hợp hợp nhất dữ liệu Camera + Radar 24 GHz vào máy trạng thái và khung 3D. |
 | **3** | **Thực nghiệm & Ablation Study** | 📋 *Kế hoạch* | So sánh định lượng *Tầng 1* vs. *Tầng 1+2* vs. *Tầng 1+2+3* (Precision, Recall, F1, tỷ lệ báo giả FAR, độ trễ, thử nghiệm thiếu sáng & che khuất). |
 | **4** | **Công bố mã nguồn & Bảo vệ đồ án** | 📋 *Kế hoạch* | Đẩy mã nguồn theo từng mốc, quay video demo thực tế, hoàn thiện quyển báo cáo và slide bảo vệ. |
 
@@ -295,7 +295,7 @@ Chi tiết sơ đồ đấu nối chân ESP32, thông số cắt lớp in 3D, c�
 
 | Hạng mục | Nội dung |
 | :--- | :--- |
-| **Tên đề tài** | Hệ thống Phát hiện Té ngã & Giám sát An toàn Thời gian thực Tích hợp Thị giác Máy tính Đa tầng và IoT (**SafeGuard AI**) |
+| **Tên đề tài** | Hệ thống Phát hiện Té ngã & Giám sát An toàn Thời gian thực Tích hợp Thị giác Máy tính Đa tầng và IoT (**Kevinel**) |
 | **Học phần** | Đồ án Chuyên ngành Nâng cao (*Advanced Major Project*) |
 | **Sinh viên thực hiện** | Võ Văn Thành ([@juakev1n](https://github.com/juakev1n)) |
 | **MSSV** | `42200264` |
